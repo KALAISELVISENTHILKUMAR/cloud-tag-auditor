@@ -1,0 +1,3 @@
+resource_id,environment,owner,cost_center
+bucket-001,dev,platform,CC100
+bucket-002,prod,,CC100
