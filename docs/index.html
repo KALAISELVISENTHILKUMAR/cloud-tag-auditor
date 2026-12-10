@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';">
+<title>Cloud Tag Auditor</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="shell header-row"><span class="brand">Cloud Tag Auditor</span><span class="privacy">Browser-only processing</span></div></header>
+<main class="shell">
+<div class="intro"><p class="eyebrow">Cloud governance · Inventory review</p><h1>Check resource tags</h1><p>Find resources missing an owner, environment, or cost center before you share an inventory or hand it off to finance.</p></div>
+<div class="grid">
+<section class="card" aria-labelledby="input-title">
+<h2 id="input-title">Inventory input</h2>
+<p class="help">Choose a UTF-8 CSV file or paste its contents. Use an inventory you’re authorized to review. Nothing is uploaded.</p>
+<label for="file">Choose a local CSV <span>(up to 4 MiB)</span></label>
+<input id="file" type="file" accept=".csv,text/csv" aria-describedby="schema">
+<label for="csv">Or paste CSV</label>
+<textarea id="csv" rows="8" spellcheck="false" autocomplete="off" aria-describedby="schema" placeholder="resource_id,environment,owner,cost_center"></textarea>
+<p class="help schema" id="schema">Required columns: <code>resource_id</code>, <code>environment</code>, <code>owner</code>, <code>cost_center</code>. Additional columns are allowed.</p>
+<div class="actions"><button type="button" class="primary" id="audit">Audit inventory</button><button type="button" id="sample">Try sample</button><button type="button" id="clear">Clear</button></div>
+</section>
+<section class="card" aria-labelledby="output-title">
+<h2 id="output-title">Audit results</h2>
+<div id="result" class="status" data-state="idle" role="status" aria-live="polite" aria-atomic="true"><strong id="status">Ready to audit</strong><p id="summary">Results will appear here after you run an audit.</p></div>
+<div id="findings-panel" hidden>
+<div class="table-scroll"><table><caption class="sr-only">Resources with missing tags</caption><thead><tr><th scope="col">Resource ID</th><th scope="col">Missing tag</th></tr></thead><tbody id="findings"></tbody></table></div>
+<p class="help" id="table-note"></p>
+</div>
+<div class="actions"><button type="button" id="export" disabled>Download JSON</button></div>
+</section>
+</div>
+<noscript><p>This tool needs JavaScript to process files in your browser.</p></noscript>
+<footer>Checks for missing tags only. It does not connect to a cloud account or change any resources. <a href="https://github.com/KALAISELVISENTHILKUMAR/cloud-tag-auditor">View source</a></footer>
+</main>
+</body>
+</html>

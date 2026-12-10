@@ -1,6 +1,12 @@
 # Cloud Tag Auditor
 
-Audit a local resource inventory for missing ownership and cost-allocation tags. This is an AI-assisted starter with synthetic sample data, not a deployed service.
+Audit a local resource inventory for missing ownership and cost-allocation tags. The browser audit and Python CLI evaluate authorized inventory exports without connecting to cloud accounts. The example inventory is synthetic; implementation is AI-assisted.
+
+## Audit in your browser
+
+Choose a UTF-8 CSV of up to 4 MiB or paste the same CSV contents and choose **Audit inventory**. The browser flags missing tags as soon as you run the audit (or select a file), and you can download the full result as JSON. Resource IDs are drawn as plain text and input stays in your tab; the application never uploads it. **Try sample** uses the same fictional data as `demo.csv`. This is a snapshot audit, not a cloud stream or background monitor.
+
+Static browser files are in `docs/`. To test from a checked-out repository, run `python3 -m http.server --bind 127.0.0.1 --directory docs 8000`, then open `http://127.0.0.1:8000/`. Node.js is needed only for browser/Python parity tests and is not needed to use the browser audit.
 
 ## Requirements and setup
 
@@ -49,4 +55,4 @@ Point the watcher at your own authorized inventory exporter, keeping the existin
 
 Start an exporter separately or atomically replace the file while the watch runs. The watcher audits the initial state and every sampled content change, records a SHA-256 digest, streams one JSON line per revision, and atomically updates the separate JSON report. Added/resolved findings are compared to the previous **valid** export. A missing or malformed export overwrites the old report with an explicit invalid state, not a clean audit. Short-lived intermediate changes between polls can be missed; choose the interval and have your exporter use atomic replacement.
 
-Exit status is the final state: 0 clean, 1 review needed, 2 invalid or missing (or setup error), 130 interrupted. Keep the input and output directories under trusted local control and use a dedicated output file. Audited input is bounded to 4 MiB. No hosted or cloud execution tested; the CLI and live file replacements were tested locally. AI-assisted implementation.
+Exit status is the final state: 0 clean, 1 review needed, 2 invalid or missing (or setup error), 130 interrupted. Keep the input and output directories under trusted local control and use a dedicated output file. Audited input is bounded to 4 MiB. The watcher runs on the machine that can read the export, not in GitHub Pages or the browser. AI-assisted implementation.
