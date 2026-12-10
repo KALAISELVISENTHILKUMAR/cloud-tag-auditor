@@ -1,5 +1,7 @@
 # Cloud Tag Auditor
 
+[Open the browser tool](https://kalaiselvisenthilkumar.github.io/cloud-tag-auditor/). Choose or paste an authorized inventory CSV to check for missing tags. Input is never uploaded.
+
 Audit a local resource inventory for missing ownership and cost-allocation tags. The browser audit and Python CLI evaluate authorized inventory exports without connecting to cloud accounts. The example inventory is synthetic; implementation is AI-assisted.
 
 ## Audit in your browser
